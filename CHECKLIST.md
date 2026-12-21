@@ -14,3 +14,5 @@ Prepared with the help of an AI assistant (Claude).
 - [ ] 21.12. Shared sounds for breaks · sound names for break start and end come from the shared sound set and play through the sound module
 - [ ] 21.12. Sound module skeleton only · Module and program are skeletons; the audio library is not created yet and will be an adapter around a craft audio crate
 - [ ] 21.12. Waveform and loudness · Loudness through the ebur128 crate; waveform peaks written by us
+- [ ] 21.12. Sound codecs through Opus and FLAC adapters · Use the craft-audio codecs (Opus, FLAC) through adapters; the soundcraft application is not used.
+- [ ] 21.12. The repo has no CI workflow · pushes and branches run no check at all; add the shared check and Windows jobs before the first code lands
