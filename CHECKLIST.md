@@ -9,7 +9,7 @@ Idea: module-sound = the kind `Sound` (extends `AudioObject`, a sheet on the obj
 - [ ] The target `Actor` of `creator` is a name only until the host knows it (as in the task module)
 - [ ] `ai_access` (default no): needs a sheet key; not enforced yet
 - [ ] German texts (`texts/de.mf2`): translation by a helper
-- [x] 2026-12-22 S-1c: sample works as a read-only sample set `sound.sample` (done: root `data/samples.toml` next to the sheet (module data mode packs a sheet module's data/), four works, CC0, no audio bytes, never seeded; the frozen crate `fs-sound` is untouched; the host's shelf serves it, C5)
+- [x] 2026-12-22 S-1c: sample works as a read-only sample set `sound.sample` (done: root `samples.toml` at the PACKAGE ROOT beside commands.toml (PLAN-host-sample-set: the host serves it as fixed=sound.sample; bytes would go in `samples/<file>`), four works, CC0, no audio bytes, never seeded; the frozen crate `fs-sound` is untouched; the host's shelf serves it, C5)
 - [ ] S-2: crate `fs-sound-edit`: the edit list (regions in samples, gain envelope, style reference) and the `Medium` adapter, non-destructive; first operations `property.set(property.volume)` on a range, `selection.delete`, `style.apply`; no DSP, no decoder
 - [ ] DSP (normalise and so on) as natives from the lib `fs-lib-audio-dsp` (craft-audio-dsp through an adapter): later, when a command needs it
 - [ ] Playback applies the edit list in fs-components-sound (decoder through an existing crate, pinned, in the component; not here)
