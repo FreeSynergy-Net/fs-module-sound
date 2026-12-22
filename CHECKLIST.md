@@ -9,7 +9,7 @@ Idea: module-sound = the kind `Sound` (extends `AudioObject`, a sheet on the obj
 - [ ] The target `Actor` of `creator` is a name only until the host knows it (as in the task module)
 - [ ] `ai_access` (default no): needs a sheet key; not enforced yet
 - [ ] German texts (`texts/de.mf2`): translation by a helper
-- [ ] S-1c: sample works as a read-only sample set `sound.sample` (data only, never seeded, no audio bytes until the host's `content()` path is usable)
+- [x] 2026-12-22 S-1c: sample works as a read-only sample set `sound.sample` (done: root `data/samples.toml` next to the sheet (module data mode packs a sheet module's data/), four works, CC0, no audio bytes, never seeded; the frozen crate `fs-sound` is untouched; the host's shelf serves it, C5)
 - [ ] S-2: crate `fs-sound-edit`: the edit list (regions in samples, gain envelope, style reference) and the `Medium` adapter, non-destructive; first operations `property.set(property.volume)` on a range, `selection.delete`, `style.apply`; no DSP, no decoder
 - [ ] DSP (normalise and so on) as natives from the lib `fs-lib-audio-dsp` (craft-audio-dsp through an adapter): later, when a command needs it
 - [ ] Playback applies the edit list in fs-components-sound (decoder through an existing crate, pinned, in the component; not here)
@@ -22,3 +22,4 @@ Prepared with the help of an AI assistant (Claude).
 - [ ] 21.12. Shared sounds for breaks · sound names for break start and end come from the shared sound set and play through the sound module
 - [ ] 21.12. Sound module skeleton only · Module and program are skeletons; the audio library is not created yet and will be an adapter around a craft audio crate
 - [ ] 21.12. Waveform and loudness · Loudness through the ebur128 crate; waveform peaks written by us
+- [ ] 23.12. S-12 (Fable review, user decision 23.12.): the crate `fs-sound` only wraps data and the catalog exists three times (`commands.toml`, `catalog/commands.json`, byte-equal `crates/fs-sound/data/commands.json`). No new crate of this kind is made; when the host reads the sheet itself (read_sheet) delete the crate, the committed generated JSON and the copy test, (the samples already sit at the sheet level); a sheet-only module has no code. After the plan-pin round of module data mode: convert (delete the crate and the committed JSON, sheet only) and give the lane advisor the head. The edit-list crate `fs-sound-edit` (S-2) is real code and stays, born with its final name.

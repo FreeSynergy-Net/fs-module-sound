@@ -1,0 +1,30 @@
+# The fixed source id of this set: the programs point to it, they ship no copy of their own.
+source = "sound.sample"
+
+# Sample sounds (import data, TOML) for the kind Sound: only what a person says about a work (name, description, labels, licence). The audio itself is the
+# `content` of the host and is NOT in this file: a sample work shows without its sound until the host's content path serves real audio (card).
+# Licence of the samples: written for FreeSynergy, CC0 1.0 (public domain dedication).
+
+[[sound]]
+name = "Morning birds"
+description = { en = "A short field recording: birdsong at dawn.", de = "Eine kurze Feldaufnahme: Vogelgesang im Morgengrauen." }
+labels = ["field recording", "nature"]
+licence = "CC0-1.0"
+
+[[sound]]
+name = "Rain on a tin roof"
+description = { en = "Steady rain on a metal roof, a minute of loop.", de = "Gleichmäßiger Regen auf einem Blechdach, eine Minute zum Wiederholen." }
+labels = ["ambience", "weather"]
+licence = "CC0-1.0"
+
+[[sound]]
+name = "Door bell"
+description = { en = "A two-tone door bell, one ring.", de = "Eine zweitönige Türklingel, einmal geläutet." }
+labels = ["effect", "household"]
+licence = "CC0-1.0"
+
+[[sound]]
+name = "Short melody"
+description = { en = "Eight bars on a piano, written for the samples.", de = "Acht Takte am Klavier, für die Beispiele geschrieben." }
+labels = ["music", "piano"]
+licence = "CC0-1.0"
