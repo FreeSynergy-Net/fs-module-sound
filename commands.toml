@@ -1,0 +1,30 @@
+# Source of the Sound module's catalog (`fs-blueprint commands`): the kind Sound as DATA on the object layer (CUT-object-layer D5).
+# Sound extends AudioObject (schema.org AudioObject; the media kit of fs-kernel-types). The audio itself is the `content` of the host
+# (Opus or FLAC, never rewritten by an edit). Name, description, licence, language and the media fields come from the released parents
+# (CreativeWork, MediaObject, AudioObject); this sheet declares only the difference: creator and labels.
+# NOT in this module: DSP, a decoder, playback (fs-components-sound), the edit list (crate fs-sound-edit, S-2), galleries.
+# `sees` per record on EVERY read path; `ai_access` = no by default (a sheet key is a card, as in the task module).
+module = "sound"
+contract = "sound"
+contract_version = "0.1.0"
+scope = "own-contract"
+form_source_level = 2
+provides = ["sounds"]
+commands = []
+requires = [{ "module" = "person", "required" = true, "at_least" = "0.6.3" }]
+
+[[kinds]]
+kind = "sounds"
+object = "Sound"
+names = "name"
+label = "sound.sound"
+extends = ["AudioObject"]
+sets = [{ "set" = "records", "version" = 1 }, { "set" = "records.trash", "version" = 1 }, { "set" = "records.versions", "version" = 1 }]
+# delete of a sound is the person's act and needs the revision the person saw (tighten-only)
+words = [
+  { word = "delete", human_only = true, expect = "required", ask = "sound.ask.delete" },
+]
+field = [
+  { name = "creator", basic = "reference", target = "Actor", label = "sound.creator" },
+  { name = "labels", basic = "text", multiple = true, label = "sound.labels" },
+]

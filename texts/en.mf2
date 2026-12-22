@@ -1,0 +1,5 @@
+# Words of the sound module (Unicode MessageFormat 2). One entry per label of the Sound kind sheet (commands.toml). German file: card (Haiku translation).
+sound.ask.delete = Delete this sound? It goes to the trash.
+sound.creator = Creator
+sound.labels = Labels
+sound.sound = Sound
