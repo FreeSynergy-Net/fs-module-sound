@@ -4,7 +4,7 @@ The sound module: a sound work (a song, a recording, a podcast) is a kind of cre
 
 ## Status
 
-The kind `Sound` exists as a sheet (`commands.toml`), generated into `catalog/commands.json`; the crate `fs-sound` carries it. No audio bytes, no DSP, no edit list yet (see CHECKLIST.md).
+The kind `Sound` exists as a sheet (`commands.toml`, the one source); this is a sheet module without code (module data mode): the object host reads the sheet. No audio bytes, no DSP, no edit list yet (see CHECKLIST.md).
 
 ## Part of FreeSynergy
 

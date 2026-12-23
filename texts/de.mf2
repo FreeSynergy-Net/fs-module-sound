@@ -1,0 +1,5 @@
+# Words of the sound module (Unicode MessageFormat 2), German. A helper translation, not proofread. One entry per label of the Sound kind sheet (commands.toml).
+sound.ask.delete = Diesen Klang löschen? Er kommt in den Papierkorb.
+sound.creator = Urheber
+sound.labels = Schlagwörter
+sound.sound = Klang

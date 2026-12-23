@@ -1,6 +1,6 @@
-# Copy to <library repo>/.github/workflows/release.yml (pure library: no binaries, no packages, no signature).
+# Release caller of a sheet module (module data mode): no binaries, noarch package built from commands.toml.
 # Every tag vX.Y.Z creates a GitHub Pre-release whose notes are the section `## X.Y.Z` (or `## <name> X.Y.Z`) of CHANGELOG.md.
-# The run fails (before anything is created) unless tag = Cargo workspace version = non-empty CHANGELOG section.
+# The run fails (before anything is created) unless tag = the first `<release version>` of metainfo.xml = the first CHANGELOG heading with a non-empty section.
 # Pin to a full commit SHA of a reviewed state of fs-release (NOT @main); the SHA must contain library mode (bundle 0.0.8 or later).
 name: release
 on:
@@ -12,14 +12,23 @@ permissions:
 
 jobs:
   release:
-    # the called workflow can only have the rights its caller grants; library mode needs contents: write for the release, actions: read for the check run of the tag
+    # the called workflow can only have the rights its caller grants (docs/usage.md of fs-tool-release): actions: read for the check run of the tag,
+    # contents: write for the release, id-token + attestations for the build provenance, packages: write because GitHub checks it even when the container job is skipped
     permissions:
       actions: read
       contents: write
-    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/release.yml@f29ca5f72e2db71de4080b55592eab1ff90bc225
+      id-token: write
+      attestations: write
+      packages: write
+    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/release.yml@f99a18f2cb76db63a0200550325eec78e5c50c63
     with:
-      kind: library                  # library mode must be asked for; an empty `binaries` without it is an error (no silent release without packages)
+      kind: module                   # a sheet module: root commands.toml + metainfo.xml, no Cargo, no binaries (module data mode)
       # binaries stays EMPTY
-      name: fs-module-sound           # release title "<name> <tag>" (default - repository name)
+      macos: false
+      windows-targets: "x86_64"
+      name: sound                    # a sheet module's name is its host name (release title "<name> <tag>")
       # working-directory: "."
       # dry-run: false
+    secrets:
+      GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+      GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}

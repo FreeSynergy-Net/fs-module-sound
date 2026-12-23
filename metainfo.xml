@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="addon">
+  <id>net.freesynergy.sound</id>
+  <name>fs-module-sound</name>
+  <summary>The sound module: the Sound as one object kind on the shared object layer</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT OR Apache-2.0</project_license>
+  <description>
+    <p>The sound module: the Sound as one object kind on the shared object layer</p>
+    <p>Offers: the object kind Sound (it extends AudioObject: name, description, licence, language and the media fields come from the parents; this module adds creator and labels), its commands, served by the object host, and the read-only sample set sound.sample (four sample works, no audio bytes).</p>
+    <p>Needs: the object host and the person module (at least 0.6.3). The audio bytes are the content of the host; no editing, no playback and no DSP are in this module.</p>
+  </description>
+  <releases>
+    <release version="0.2.0"/>
+  </releases>
+</component>
