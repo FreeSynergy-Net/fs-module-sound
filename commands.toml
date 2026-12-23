@@ -3,7 +3,7 @@
 # (Opus or FLAC, never rewritten by an edit). Name, description, licence, language and the media fields come from the released parents
 # (CreativeWork, MediaObject, AudioObject); this sheet declares only the difference: creator and labels.
 # NOT in this module: DSP, a decoder, playback (fs-components-sound), the edit list (crate fs-sound-edit, S-2), galleries.
-# `sees` per record on EVERY read path; `ai_access` = no by default (a sheet key is a card, as in the task module).
+# Every kind carries `ai_access = "no"` (the AI floor, enforced by the host). The sheet has no `sees` key: the host reads every sound OWNER ONLY (fail closed).
 module = "sound"
 contract = "sound"
 contract_version = "0.1.0"
@@ -11,10 +11,15 @@ scope = "own-contract"
 form_source_level = 2
 provides = ["sounds"]
 commands = []
+# The host that serves this sheet (becomes `Requires: fs-object-host >= 0.4` in the package and is carried into the generated commands.json).
+host = ">= 0.4"
+# The rights rule of the whole sheet (the host refuses a sheet with none): a sound belongs to its owner alone until a `sees` key says more.
+rights = "owner-only"
 requires = [{ "module" = "person", "required" = true, "at_least" = "0.6.3" }]
 
 [[kinds]]
 kind = "sounds"
+ai_access = "no"
 object = "Sound"
 names = "name"
 label = "sound.sound"
