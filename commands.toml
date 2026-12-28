@@ -4,6 +4,8 @@
 # (CreativeWork, MediaObject, AudioObject); this sheet declares only the difference: creator and labels.
 # NOT in this module: DSP, a decoder, playback (fs-components-sound), the edit list (crate fs-sound-edit, S-2), galleries.
 # Every kind carries `ai_access = "no"` (the AI floor, enforced by the host). The sheet has no `sees` key: the host reads every sound OWNER ONLY (fail closed).
+format = "fsp/1"
+role = "module"
 module = "sounds"
 contract = "sounds"
 contract_version = "0.1.0"
