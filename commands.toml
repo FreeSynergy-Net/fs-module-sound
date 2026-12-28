@@ -22,14 +22,14 @@ kind = "sound"
 ai_access = "no"
 object = "Sound"
 names = "name"
-label = "sound.sound"
+label = "sounds.sound"
 extends = ["AudioObject"]
 sets = [{ "set" = "records", "version" = 1 }, { "set" = "records.trash", "version" = 1 }, { "set" = "records.versions", "version" = 1 }]
 # delete of a sound is the person's act and needs the revision the person saw (tighten-only)
 words = [
-  { word = "delete", human_only = true, expect = "required", ask = "sound.ask.delete" },
+  { word = "delete", human_only = true, expect = "required", ask = "sounds.ask.delete" },
 ]
 field = [
-  { name = "creator", basic = "reference", target = "Actor", label = "sound.creator" },
-  { name = "labels", basic = "text", multiple = true, label = "sound.labels" },
+  { name = "creator", basic = "reference", target = "Actor", label = "sounds.creator" },
+  { name = "labels", basic = "text", multiple = true, label = "sounds.labels" },
 ]

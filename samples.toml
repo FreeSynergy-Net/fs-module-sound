@@ -1,5 +1,5 @@
 # The fixed source id of this set: the programs point to it, they ship no copy of their own.
-source = "sound.sample"
+source = "sounds.sample"
 
 # Sample sounds (import data, TOML) for the kind Sound: only what a person says about a work (name, description, labels, licence). The audio itself is the
 # `content` of the host and is NOT in this file: a sample work shows without its sound until the host's content path serves real audio (card).
