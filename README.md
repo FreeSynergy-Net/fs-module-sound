@@ -1,6 +1,6 @@
 # fs-module-sound
 
-The sound module: a sound work (a song, a recording, a podcast) is a kind of creative work with a sound medium (Opus or FLAC). It is not the interface sounds of a theme; those live in fs-sounds-base.
+The module `sounds` (the kind it holds is `sound`): a sound work (a song, a recording, a podcast) is a kind of creative work with a sound medium (Opus or FLAC). It is not the interface sounds of a theme; those live in fs-sounds-base.
 
 ## Status
 

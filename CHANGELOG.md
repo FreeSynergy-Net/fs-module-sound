@@ -2,6 +2,10 @@
 
 Version = tag.
 
+## Unreleased
+
+- Changed (breaking, rename): the module and contract word is `sounds` (plural, user rule: object `sound`, module `sounds`); the kind key is `sound`; the metainfo id is `net.freesynergy.sounds`; no alias of the old word. The repository rename `fs-module-sound` to `fs-module-sounds` is the owner's GitHub step.
+
 ## 0.2.0
 
 Working version, only lightly tested, may change.

@@ -4,8 +4,8 @@
 # (CreativeWork, MediaObject, AudioObject); this sheet declares only the difference: creator and labels.
 # NOT in this module: DSP, a decoder, playback (fs-components-sound), the edit list (crate fs-sound-edit, S-2), galleries.
 # Every kind carries `ai_access = "no"` (the AI floor, enforced by the host). The sheet has no `sees` key: the host reads every sound OWNER ONLY (fail closed).
-module = "sound"
-contract = "sound"
+module = "sounds"
+contract = "sounds"
 contract_version = "0.1.0"
 scope = "own-contract"
 form_source_level = 2
@@ -18,7 +18,7 @@ rights = "owner-only"
 requires = [{ "module" = "person", "required" = true, "at_least" = "0.6.3" }]
 
 [[kinds]]
-kind = "sounds"
+kind = "sound"
 ai_access = "no"
 object = "Sound"
 names = "name"
